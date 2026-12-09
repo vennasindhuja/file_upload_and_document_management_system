@@ -1,0 +1,39 @@
+{
+  "name": "docusoace-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gateway + Auth + Document Metadata + File Storage as plain Node processes",
+  "workspaces": [
+    "backend/gateway",
+    "backend/services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "npm run dev",
+    "keys": "node scripts/generate-keys.mjs",
+    "db:init": "node scripts/create-dbs.mjs",
+    "seed": "node scripts/seed.mjs",
+    "seed:docs": "node scripts/seed-documents.mjs",
+    "mongo:inventory": "node scripts/inventory-mongo.mjs",
+    "mongo:migrate": "node scripts/migrate-mongo-to-pg.mjs",
+    "mongo:verify": "node scripts/verify-migration.mjs",
+    "dev": "node scripts/dev-all.mjs",
+    "dev:all": "node scripts/dev-all.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@nestjs/core@10.4.22": true
+  },
+  "dependencies": {
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "mongodb": "^7.9.1"
+  }
+}
